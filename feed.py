@@ -30,12 +30,12 @@ for item in yaml_data['item']:
     xml_tree.SubElement(item_element, 'description').text = item['description']
     xml_tree.SubElement(item_element, 'itunes:duration').text = item['duration']
     xml_tree.SubElement(item_element, 'pubDate').text = item['published']
-    xml_tree.SubElement(item_element, 'title').text = item['title']
+    xml_tree.SubElement(item_element, 'guid').text = link_prefix + item['file']
 
     enclosure = xml_tree.SubElement(item_element, 'enclosure', {
       'url': link_prefix + item['file'],
       'type': 'audio/mpeg',
-      'length': item['length']
+      'length': str(int(str(item['length']).replace(',', '')))
     })
 
 output_tree = xml_tree.ElementTree(rss_element)
